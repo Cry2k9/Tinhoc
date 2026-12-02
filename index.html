@@ -1,0 +1,1067 @@
+<!-- from pathlib import Path
+
+html = r''' -->
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123b2d">
+    <title>The Magic of Christmas</title>
+    <style>
+        :root {
+            --green: #123b2d;
+            --green-2: #1d5942;
+            --red: #9f2938;
+            --gold: #d9b66f;
+            --cream: #fbf7ef;
+            --ink: #26352e;
+            --muted: #68756d;
+            --white: #fff;
+            --shadow: 0 14px 38px rgba(21, 48, 37, .12);
+            --radius: 22px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.7
+        }
+
+        a {
+            color: inherit
+        }
+
+        .site-shell {
+            overflow: hidden
+        }
+
+        .topline {
+            height: 5px;
+            background: linear-gradient(90deg, var(--red), var(--gold), var(--green))
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(18, 59, 45, .97);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 22px rgba(0, 0, 0, .13)
+        }
+
+        .nav-inner {
+            max-width: 1180px;
+            margin: auto;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            font-size: 15px;
+            white-space: nowrap
+        }
+
+        .brand-mark {
+            width: 35px;
+            height: 35px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: var(--gold);
+            font-size: 19px
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: flex-end
+        }
+
+        .nav-links a {
+            font-family: Arial, sans-serif;
+            color: #f8f3e9;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: .2s
+        }
+
+        .nav-links a:hover {
+            color: var(--gold)
+        }
+
+        .hero {
+            min-height: 590px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            color: #fff;
+            background: linear-gradient(110deg, rgba(8, 35, 26, .92), rgba(13, 48, 36, .70), rgba(24, 42, 31, .28)), linear-gradient(135deg, #174b39, #476b50 55%, #a17d51);
+            isolation: isolate
+        }
+
+        /* Thay nền gradient bằng ảnh của bạn nếu muốn:
+       background-image:linear-gradient(rgba(8,35,26,.62),rgba(8,35,26,.62)),url('link-anh-cua-ban');
+       background-size:cover;background-position:center; */
+        .hero:before,
+        .hero:after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(217, 182, 111, .28);
+            border-radius: 50%;
+            z-index: -1
+        }
+
+        .hero:before {
+            width: 430px;
+            height: 430px;
+            right: 8%;
+            top: 9%
+        }
+
+        .hero:after {
+            width: 310px;
+            height: 310px;
+            right: 12%;
+            top: 19%
+        }
+
+        .hero-content {
+            width: min(1180px, 100%);
+            margin: auto;
+            padding: 95px 7% 105px
+        }
+
+        .eyebrow {
+            font-family: Arial, sans-serif;
+            color: var(--gold);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: bold
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 8vw, 94px);
+            line-height: .98;
+            letter-spacing: 1px;
+            margin: 20px 0;
+            color: #fff;
+            max-width: 800px
+        }
+
+        .hero h1 span {
+            display: block;
+            color: var(--gold);
+            font-style: italic;
+            font-weight: normal
+        }
+
+        .hero .subtitle {
+            font-family: Arial, sans-serif;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 13px;
+            color: #f4ead8
+        }
+
+        .hero p {
+            max-width: 630px;
+            color: #f4f1e9;
+            font-size: 18px
+        }
+
+        .button-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: .2s
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: #19382b
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(255, 255, 255, .7);
+            color: #fff
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06)
+        }
+
+        .section {
+            padding: 82px 24px
+        }
+
+        .section-inner {
+            max-width: 1120px;
+            margin: auto
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 42px
+        }
+
+        .section-heading .eyebrow {
+            color: var(--red)
+        }
+
+        .section-heading h2 {
+            font-size: clamp(32px, 5vw, 49px);
+            line-height: 1.15;
+            color: var(--green);
+            margin: 12px 0
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-family: Arial, sans-serif;
+            font-size: 15px
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 38px;
+            align-items: center
+        }
+
+        .intro-copy h2 {
+            font-size: 37px;
+            line-height: 1.2;
+            color: var(--green)
+        }
+
+        .intro-copy p {
+            color: #536159
+        }
+
+        .photo-placeholder {
+            min-height: 270px;
+            border: 2px dashed rgba(18, 59, 45, .32);
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, #e7e1d2, #d5dfd3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            color: #486354;
+            font-family: Arial, sans-serif;
+            box-shadow: var(--shadow)
+        }
+
+        .photo-placeholder strong {
+            display: block;
+            font-family: Georgia, serif;
+            font-size: 21px;
+            color: var(--green);
+            margin-bottom: 7px
+        }
+
+        .photo-placeholder small {
+            display: block;
+            font-size: 12px
+        }
+
+        .values {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 34px
+        }
+
+        .value-card,
+        .info-card,
+        .tradition-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 26px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(18, 59, 45, .06)
+        }
+
+        .value-icon {
+            font-size: 28px
+        }
+
+        .value-card h3,
+        .info-card h3,
+        .tradition-card h3 {
+            color: var(--green);
+            margin: 9px 0;
+            font-size: 22px
+        }
+
+        .value-card p,
+        .info-card p,
+        .tradition-card p {
+            font-family: Arial, sans-serif;
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 0
+        }
+
+        .dark-section {
+            background: var(--green);
+            color: #fff
+        }
+
+        .dark-section .section-heading h2 {
+            color: #fff
+        }
+
+        .dark-section .section-heading p {
+            color: #d5e1d8
+        }
+
+        .dark-section .section-heading .eyebrow {
+            color: var(--gold)
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px
+        }
+
+        .info-card {
+            background: #fdfbf6
+        }
+
+        .info-card .number {
+            font-family: Arial, sans-serif;
+            color: var(--red);
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 12px
+        }
+
+        .traditions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+
+        .tradition-card {
+            padding: 0;
+            overflow: hidden
+        }
+
+        .tradition-card .photo-placeholder {
+            min-height: 170px;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none
+        }
+
+        .tradition-card .card-copy {
+            padding: 22px
+        }
+
+        .tradition-card h3 {
+            font-size: 20px
+        }
+
+        .food-strip {
+            margin-top: 34px;
+            background: #f0e8d9;
+            border-radius: var(--radius);
+            padding: 28px
+        }
+
+        .food-strip h3 {
+            color: var(--green);
+            font-size: 25px;
+            margin-bottom: 12px
+        }
+
+        .food-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .food-list span {
+            background: #fff;
+            border: 1px solid #e7dcc9;
+            border-radius: 30px;
+            padding: 8px 14px;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            color: #526258
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px
+        }
+
+        .gallery-grid .photo-placeholder {
+            min-height: 210px
+        }
+
+        .gallery-grid .photo-placeholder:nth-child(2),
+        .gallery-grid .photo-placeholder:nth-child(5) {
+            min-height: 270px
+        }
+
+        .video-box {
+            margin-top: 34px;
+            padding: 26px;
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow)
+        }
+
+        .video-placeholder {
+            aspect-ratio: 16/9;
+            background: #e8ece7;
+            border: 2px dashed #a9b9ad;
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            padding: 20px;
+            color: #4d6757;
+            font-family: Arial, sans-serif
+        }
+
+        .survey-wrap {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 30px;
+            align-items: start
+        }
+
+        .survey-note {
+            background: var(--green);
+            color: #fff;
+            border-radius: var(--radius);
+            padding: 30px
+        }
+
+        .survey-note h3 {
+            font-size: 28px;
+            color: var(--gold)
+        }
+
+        .survey-note p {
+            color: #e1e9e3;
+            font-family: Arial, sans-serif;
+            font-size: 14px
+        }
+
+        .form-placeholder {
+            background: #fff;
+            border: 2px dashed #b5c4b8;
+            border-radius: var(--radius);
+            padding: 34px;
+            text-align: center;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center
+        }
+
+        .form-placeholder h3 {
+            color: var(--green);
+            font-size: 25px
+        }
+
+        .form-placeholder p {
+            font-family: Arial, sans-serif;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .form-placeholder code {
+            display: block;
+            background: #f2f4f1;
+            padding: 10px;
+            border-radius: 8px;
+            color: #526258;
+            font-size: 12px;
+            overflow-wrap: anywhere
+        }
+
+        .closing {
+            text-align: center;
+            background: #f0e7d8;
+            padding: 65px 24px
+        }
+
+        .closing h2 {
+            font-size: clamp(34px, 5vw, 54px);
+            color: var(--red);
+            margin: 10px 0
+        }
+
+        .closing p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: #58655c
+        }
+
+        footer {
+            background: #0d2d22;
+            color: #e9eee9;
+            padding: 45px 24px 22px
+        }
+
+        .footer-inner {
+            max-width: 1120px;
+            margin: auto
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr;
+            gap: 35px
+        }
+
+        footer h3 {
+            color: var(--gold);
+            font-size: 20px
+        }
+
+        footer p,
+        footer li {
+            font-family: Arial, sans-serif;
+            color: #c5d2c9;
+            font-size: 13px
+        }
+
+        footer ul {
+            list-style: none;
+            padding: 0;
+            margin: 0
+        }
+
+        footer li {
+            margin: 7px 0
+        }
+
+        footer a {
+            color: #e9eee9;
+            text-decoration: none
+        }
+
+        footer a:hover {
+            color: var(--gold)
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, .15);
+            margin-top: 30px;
+            padding-top: 18px;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            color: #aebfb3;
+            letter-spacing: .5px
+        }
+
+        .back-top {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--red);
+            color: #fff;
+            text-decoration: none;
+            display: grid;
+            place-items: center;
+            box-shadow: var(--shadow);
+            z-index: 40
+        }
+
+        @media(max-width:800px) {
+            .nav-inner {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px
+            }
+
+            .nav-links {
+                justify-content: flex-start;
+                gap: 12px
+            }
+
+            .nav-links a {
+                font-size: 10px
+            }
+
+            .hero {
+                min-height: 520px
+            }
+
+            .intro-grid,
+            .survey-wrap {
+                grid-template-columns: 1fr
+            }
+
+            .values,
+            .traditions-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:560px) {
+            .section {
+                padding: 60px 18px
+            }
+
+            .hero-content {
+                padding: 78px 24px
+            }
+
+            .hero h1 {
+                font-size: 51px
+            }
+
+            .values,
+            .timeline,
+            .traditions-grid,
+            .gallery-grid,
+            .footer-grid {
+                grid-template-columns: 1fr
+            }
+
+            .gallery-grid .photo-placeholder,
+            .gallery-grid .photo-placeholder:nth-child(2),
+            .gallery-grid .photo-placeholder:nth-child(5) {
+                min-height: 190px
+            }
+
+            .nav-links {
+                gap: 9px
+            }
+
+            .nav-links a {
+                font-size: 9px;
+                letter-spacing: .5px
+            }
+
+            .brand {
+                font-size: 13px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="site-shell" id="top">
+        <div class="topline"></div>
+        <nav class="navbar" aria-label="Main navigation">
+            <div class="nav-inner">
+                <a class="brand" href="#top"><span class="brand-mark">✦</span> THE MAGIC OF CHRISTMAS</a>
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#traditions">Traditions</a>
+                    <a href="#gallery">Gallery</a>
+                    <a href="#survey">Survey</a>
+                </div>
+            </div>
+        </nav>
+
+        <header class="hero" id="home">
+            <div class="hero-content">
+                <div class="eyebrow">A season of joy, love and giving</div>
+                <h1>The Magic <span>of Christmas</span></h1>
+                <div class="subtitle">Welcome to the Christmas Wonderland</div>
+                <p>Giáng sinh – mùa lễ hội của yêu thương, niềm vui và những điều kỳ diệu – lại một lần nữa gõ cửa. Hãy
+                    cùng khám phá những câu chuyện, biểu tượng và phong tục làm nên vẻ đẹp đặc biệt của mùa lễ hội này.
+                </p>
+                <div class="button-row">
+                    <a class="btn btn-primary" href="#about">Explore Christmas</a>
+                    <a class="btn btn-outline" href="#gallery">View Gallery</a>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="section" aria-labelledby="welcome-title">
+                <div class="section-inner">
+                    <div class="intro-grid">
+                        <div class="intro-copy">
+                            <div class="eyebrow">Welcome to our wonderland</div>
+                            <h2 id="welcome-title">A little world full of Christmas magic</h2>
+                            <p>Chào mừng bạn đến với <strong>The Magic of Christmas</strong>, nơi đưa bạn bước vào hành
+                                trình khám phá vẻ đẹp của mùa Giáng sinh. Từ nguồn gốc lịch sử, những biểu tượng quen
+                                thuộc đến các phong tục đặc sắc trên khắp thế giới, mỗi câu chuyện đều góp phần tạo nên
+                                một mùa lễ hội đầy màu sắc và ý nghĩa.</p>
+                            <p>Giáng sinh không chỉ là thời điểm để trang trí cây thông, trao nhau những món quà hay tận
+                                hưởng không khí lễ hội. Đây còn là dịp để mọi người dành thời gian cho gia đình, sẻ chia
+                                với những người xung quanh và trân trọng những điều giản dị trong cuộc sống.</p>
+                        </div>
+                        <div class="photo-placeholder">
+                            <div><strong>YOUR CHRISTMAS BANNER IMAGE</strong><small>Thêm ảnh phong cảnh Giáng sinh tại
+                                    đây</small></div>
+                        </div>
+                    </div>
+                    <div class="values">
+                        <article class="value-card">
+                            <div class="value-icon">♥</div>
+                            <h3>LOVE – Yêu thương</h3>
+                            <p>Trao gửi sự quan tâm và tình cảm chân thành đến những người thân yêu.</p>
+                        </article>
+                        <article class="value-card">
+                            <div class="value-icon">✧</div>
+                            <h3>JOY – Niềm vui</h3>
+                            <p>Lan tỏa tiếng cười, sự lạc quan và những khoảnh khắc hạnh phúc.</p>
+                        </article>
+                        <article class="value-card">
+                            <div class="value-icon">🎁</div>
+                            <h3>GIVING – Sẻ chia</h3>
+                            <p>Biết quan tâm, giúp đỡ và mang đến niềm vui cho những người cần được yêu thương.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section dark-section" id="about">
+                <div class="section-inner">
+                    <div class="section-heading">
+                        <div class="eyebrow">Discover the story</div>
+                        <h2>About Christmas</h2>
+                        <p>Nguồn gốc, lịch sử và những giá trị tinh thần làm nên ngày lễ đặc biệt này.</p>
+                    </div>
+                    <div class="timeline">
+                        <article class="info-card">
+                            <div class="number">01 / WHAT IS CHRISTMAS?</div>
+                            <h3>Giáng sinh là gì?</h3>
+                            <p>Giáng sinh, hay còn gọi là Noel, là ngày lễ kỷ niệm sự ra đời của Chúa Giêsu Kitô trong
+                                Kitô giáo. Đây là một trong những ngày lễ quan trọng nhất đối với cộng đồng Kitô hữu
+                                trên toàn thế giới. Ngày 25 tháng 12 được nhiều cộng đồng Kitô giáo lựa chọn để cử hành
+                                lễ Giáng sinh. Bên cạnh ý nghĩa tôn giáo, ngày lễ này còn trở thành một dịp văn hóa phổ
+                                biến tại nhiều quốc gia.</p>
+                        </article>
+                        <article class="info-card">
+                            <div class="number">02 / THE ORIGIN</div>
+                            <h3>Nguồn gốc Giáng sinh</h3>
+                            <p>Giáng sinh gắn liền với câu chuyện Chúa Giêsu ra đời tại Bethlehem. Theo các sách Phúc
+                                Âm, sự kiện này được xem là biểu tượng của tình yêu thương, niềm hy vọng và sự cứu rỗi
+                                trong đức tin Kitô giáo. Mặc dù ngày sinh chính xác của Chúa Giêsu không được xác định
+                                trong Kinh Thánh, ngày 25 tháng 12 đã dần trở thành ngày cử hành lễ Giáng sinh trong
+                                truyền thống phương Tây từ những thế kỷ đầu của Kitô giáo.</p>
+                        </article>
+                        <article class="info-card">
+                            <div class="number">03 / LOVE & HOPE</div>
+                            <h3>Tình yêu và hy vọng</h3>
+                            <p>Giáng sinh nhắc nhở chúng ta quan tâm đến gia đình, bạn bè và những người xung quanh. Ánh
+                                sáng từ những ngọn đèn Giáng sinh thường gợi lên hy vọng, niềm tin vào những điều tốt
+                                đẹp và mong ước về một tương lai tươi sáng hơn.</p>
+                        </article>
+                        <article class="info-card">
+                            <div class="number">04 / PEACE & SHARING</div>
+                            <h3>Bình an và sẻ chia</h3>
+                            <p>Giáng sinh là lời nhắc nhở về mong ước hòa bình, sự cảm thông và tinh thần đoàn kết.
+                                Những hoạt động thiện nguyện, quyên góp và giúp đỡ cộng đồng thể hiện tinh thần nhân ái,
+                                lòng tốt và sự sẻ chia.</p>
+                        </article>
+                    </div>
+                    <div class="photo-placeholder"
+                        style="margin-top:22px;min-height:210px;background:linear-gradient(135deg,#e6ddc9,#d7e2d8)">
+                        <div><strong>CHRISTMAS STORY IMAGE</strong><small>Thêm ảnh minh họa câu chuyện Giáng sinh tại
+                                đây</small></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="traditions">
+                <div class="section-inner">
+                    <div class="section-heading">
+                        <div class="eyebrow">Symbols & traditions</div>
+                        <h2>Christmas Traditions</h2>
+                        <p>Những biểu tượng và hoạt động quen thuộc tạo nên không khí ấm áp của mùa lễ hội.</p>
+                    </div>
+                    <div class="traditions-grid">
+                        <article class="tradition-card">
+                            <div class="photo-placeholder">
+                                <div><strong>ẢNH CÂY THÔNG</strong><small>Thêm ảnh tại đây</small></div>
+                            </div>
+                            <div class="card-copy">
+                                <h3>🌲 The Christmas Tree</h3>
+                                <p>Cây thông Noel được trang trí bằng quả châu, dây kim tuyến, đèn nhấp nháy và ngôi
+                                    sao. Màu xanh của cây thông thường gợi lên sức sống và sự bền bỉ, đồng thời trở
+                                    thành trung tâm của nhiều hoạt động gia đình.</p>
+                            </div>
+                        </article>
+                        <article class="tradition-card">
+                            <div class="photo-placeholder">
+                                <div><strong>ẢNH ÔNG GIÀ NOEL</strong><small>Thêm ảnh tại đây</small></div>
+                            </div>
+                            <div class="card-copy">
+                                <h3>🎅 Santa Claus</h3>
+                                <p>Ông già Noel thường được miêu tả với bộ trang phục đỏ, bộ râu trắng và túi quà lớn.
+                                    Hình tượng hiện đại được hình thành từ nhiều truyền thống dân gian, trong đó có câu
+                                    chuyện về Thánh Nicholas.</p>
+                            </div>
+                        </article>
+                        <article class="tradition-card">
+                            <div class="photo-placeholder">
+                                <div><strong>ẢNH TẤT GIÁNG SINH</strong><small>Thêm ảnh tại đây</small></div>
+                            </div>
+                            <div class="card-copy">
+                                <h3>🧦 Christmas Stockings</h3>
+                                <p>Những chiếc tất được treo gần cây thông hoặc lò sưởi, thường dùng để đựng kẹo, bánh,
+                                    đồ chơi và những món quà nhỏ.</p>
+                            </div>
+                        </article>
+                        <article class="tradition-card">
+                            <div class="photo-placeholder">
+                                <div><strong>ẢNH VÒNG NGUYỆT QUẾ</strong><small>Thêm ảnh tại đây</small></div>
+                            </div>
+                            <div class="card-copy">
+                                <h3>🌿 Christmas Wreath</h3>
+                                <p>Vòng nguyệt quế thường được làm từ cành thông, lá xanh, quả mọng và nơ đỏ. Hình dáng
+                                    tròn thường được liên tưởng đến sự vĩnh cửu, đoàn kết và hy vọng.</p>
+                            </div>
+                        </article>
+                        <article class="tradition-card">
+                            <div class="photo-placeholder">
+                                <div><strong>ẢNH CHUÔNG GIÁNG SINH</strong><small>Thêm ảnh tại đây</small></div>
+                            </div>
+                            <div class="card-copy">
+                                <h3>🔔 Christmas Bells</h3>
+                                <p>Tiếng chuông ngân vang gắn với niềm vui, sự chào đón và không khí lễ hội. Chuông xuất
+                                    hiện trong các bài hát, đồ trang trí và những buổi lễ tại nhà thờ.</p>
+                            </div>
+                        </article>
+                        <article class="tradition-card">
+                            <div class="photo-placeholder">
+                                <div><strong>ẢNH ĐÈN GIÁNG SINH</strong><small>Thêm ảnh tại đây</small></div>
+                            </div>
+                            <div class="card-copy">
+                                <h3>✨ Christmas Lights</h3>
+                                <p>Những dây đèn lung linh trang trí cây thông, cửa sổ và đường phố, gợi lên hy vọng,
+                                    niềm vui và sự ấm áp giữa những ngày đông.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="food-strip">
+                        <h3>Christmas Food – Món ngon mùa lễ hội</h3>
+                        <div class="food-list"><span>🍗 Roast Turkey – Gà tây quay</span><span>🍪 Gingerbread Cookies –
+                                Bánh quy gừng</span><span>🍮 Christmas Pudding</span><span>🍬 Candy Canes – Kẹo
+                                gậy</span><span>☕ Hot Chocolate – Sô-cô-la nóng</span></div>
+                    </div>
+                    <div class="section-heading" style="margin-top:65px;margin-bottom:25px">
+                        <div class="eyebrow">Celebrate together</div>
+                        <h2>Christmas Activities</h2>
+                    </div>
+                    <div class="values">
+                        <article class="value-card">
+                            <div class="value-icon">🎄</div>
+                            <h3>Decorating the Tree</h3>
+                            <p>Cùng gia đình trang trí cây thông bằng đèn, quả châu, ngôi sao và đồ handmade.</p>
+                        </article>
+                        <article class="value-card">
+                            <div class="value-icon">🎁</div>
+                            <h3>Exchanging Gifts</h3>
+                            <p>Trao tặng những món quà nhỏ để thể hiện tình cảm và lòng biết ơn.</p>
+                        </article>
+                        <article class="value-card">
+                            <div class="value-icon">🎶</div>
+                            <h3>Singing Christmas Carols</h3>
+                            <p>Cùng nhau hát những ca khúc Giáng sinh quen thuộc và tận hưởng không khí lễ hội.</p>
+                        </article>
+                        <article class="value-card">
+                            <div class="value-icon">🍽</div>
+                            <h3>Christmas Dinner</h3>
+                            <p>Tổ chức bữa tối ấm cúng bên gia đình và thưởng thức những món ăn yêu thích.</p>
+                        </article>
+                        <article class="value-card">
+                            <div class="value-icon">🤍</div>
+                            <h3>Giving to Others</h3>
+                            <p>Tham gia hoạt động thiện nguyện, quyên góp và giúp đỡ cộng đồng.</p>
+                        </article>
+                        <article class="value-card">
+                            <div class="value-icon">🏘</div>
+                            <h3>Christmas Markets</h3>
+                            <p>Tham quan chợ Giáng sinh, khám phá đồ trang trí, quà lưu niệm và món ăn đặc trưng.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section dark-section" id="gallery">
+                <div class="section-inner">
+                    <div class="section-heading">
+                        <div class="eyebrow">Moments of Christmas magic</div>
+                        <h2>Christmas Gallery</h2>
+                        <p>Mỗi bức ảnh là một câu chuyện, mỗi khoảnh khắc là một kỷ niệm đáng nhớ.</p>
+                    </div>
+                    <div class="gallery-grid">
+                        <div class="photo-placeholder">
+                            <div><strong>CHRISTMAS WONDERLAND</strong><small>Thêm ảnh phong cảnh Giáng sinh</small>
+                            </div>
+                        </div>
+                        <div class="photo-placeholder">
+                            <div><strong>DECORATIONS</strong><small>Thêm ảnh đồ trang trí</small></div>
+                        </div>
+                        <div class="photo-placeholder">
+                            <div><strong>JOY OF GIVING</strong><small>Thêm ảnh trao quà</small></div>
+                        </div>
+                        <div class="photo-placeholder">
+                            <div><strong>CHRISTMAS WITH FAMILY</strong><small>Thêm ảnh gia đình</small></div>
+                        </div>
+                        <div class="photo-placeholder">
+                            <div><strong>CHRISTMAS IN VIETNAM</strong><small>Thêm ảnh Giáng sinh tại Việt Nam</small>
+                            </div>
+                        </div>
+                        <div class="photo-placeholder">
+                            <div><strong>WINTER MEMORIES</strong><small>Thêm ảnh mùa đông</small></div>
+                        </div>
+                    </div>
+                    <div class="video-box">
+                        <h3 style="color:#173f30;margin-bottom:8px">Christmas Video Corner</h3>
+                        <p style="font-family:Arial,sans-serif;color:#68756d;font-size:14px">Thêm video Giáng sinh từ
+                            YouTube hoặc Google Drive vào vị trí này.</p>
+                        <div class="video-placeholder">VIDEO CHRISTMAS<br><small>Vị trí dành cho video được
+                                nhúng</small></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="survey">
+                <div class="section-inner">
+                    <div class="section-heading">
+                        <div class="eyebrow">Share your Christmas feelings</div>
+                        <h2>Christmas Survey</h2>
+                        <p>Your voice makes our Christmas wonderland better!</p>
+                    </div>
+                    <div class="survey-wrap">
+                        <div class="survey-note">
+                            <h3>Thank you for being here!</h3>
+                            <p>Cảm ơn bạn đã ghé thăm The Magic of Christmas. Chúng mình hy vọng hành trình khám phá
+                                Giáng sinh vừa rồi đã mang đến cho bạn những thông tin thú vị.</p>
+                            <p>Hãy dành một chút thời gian tham gia khảo sát. Mỗi ý kiến đóng góp đều giúp chúng mình
+                                cải thiện website.</p>
+                            <p><strong>Every opinion matters. Every suggestion helps us grow.</strong></p>
+                        </div>
+                        <div class="form-placeholder">
+                            <h3>Christmas Website Satisfaction Survey</h3>
+                            <p>Biểu mẫu Google Form gồm 5 câu hỏi sẽ được nhúng tại đây.</p>
+                            <p><strong>Các nội dung khảo sát:</strong></p>
+                            <p>1. Họ và tên · 2. Bạn thuộc lớp nào? · 3. Đánh giá giao diện từ 1–5 · 4. Phần yêu thích
+                                nhất · 5. Góp ý cho nhóm thiết kế.</p>
+                            <code>Thay khu vực này bằng iframe nhúng Google Form của bạn.</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="closing">
+                <div class="eyebrow">A little Christmas wish</div>
+                <h2>Merry Christmas!</h2>
+                <p>Dù Giáng sinh của bạn được đón chào dưới ánh đèn rực rỡ của thành phố hay trong những khoảnh khắc
+                    bình dị bên gia đình, hy vọng mùa lễ hội này sẽ mang đến thật nhiều niềm vui, bình an và những kỷ
+                    niệm đẹp.</p>
+                <p style="margin-top:18px;font-style:italic;color:#9f2938">May your Christmas be filled with love,
+                    laughter and unforgettable memories.</p>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-inner">
+                <div class="footer-grid">
+                    <div>
+                        <h3>THE MAGIC OF CHRISTMAS</h3>
+                        <p>A Season of Joy, Love and Giving.</p>
+                        <p>Một không gian nhỏ dành cho những câu chuyện, biểu tượng và vẻ đẹp của mùa Giáng sinh.</p>
+                    </div>
+                    <div>
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">About Christmas</a></li>
+                            <li><a href="#traditions">Christmas Traditions</a></li>
+                            <li><a href="#gallery">Christmas Gallery</a></li>
+                            <li><a href="#survey">Christmas Survey</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Contact Information</h3>
+                        <p>Designed by: [Họ và tên / Tên nhóm]</p>
+                        <p>Class: [Lớp]</p>
+                        <p>School: THPT Nguyễn Khuyến</p>
+                        <p>Email: [Email liên hệ]</p>
+                    </div>
+                </div>
+                <div class="copyright">© 2026 THE MAGIC OF CHRISTMAS. ALL RIGHTS RESERVED. · MADE WITH LOVE AND
+                    CHRISTMAS SPIRIT.</div>
+            </div>
+        </footer>
+        <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+    </div>
+</body>
+
+</html>
+<!-- '''
+
+path = Path("/mnt/data/the_magic_of_christmas.html")
+path.write_text(html, encoding="utf-8")
+print(f"Đã tạo file: {path.name} ({len(html):,} ký tự)") -->
